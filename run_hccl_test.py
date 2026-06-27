@@ -5,15 +5,15 @@ HCCL Allreduce Cross-Node Verification Tool
 Interactive machine selection -> auto rank_table generation -> parallel torchrun -> real-time output.
 
 Usage:
-    python3 /mnt/models/hccl_test/run_hccl_test.py              # interactive
-    python3 /mnt/models/hccl_test/run_hccl_test.py 16 22        # direct: .16 + .22
-    python3 /mnt/models/hccl_test/run_hccl_test.py 16 22 --tls  # check TLS first
-    python3 /mnt/models/hccl_test/run_hccl_test.py 16           # single-node test
-    python3 /mnt/models/hccl_test/run_hccl_test.py --list       # list machines & exit
-    python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all    # TLS check all machines
-    python3 /mnt/models/hccl_test/run_hccl_test.py --npu-check  # NPU occupancy check
-    python3 /mnt/models/hccl_test/run_hccl_test.py --clean 16   # kill stuck procs on .16
-    python3 /mnt/models/hccl_test/run_hccl_test.py 16 22 --timeout 60  # 60s silence timeout
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py              # interactive
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 16 22        # direct: .16 + .22
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 16 22 --tls  # check TLS first
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 16           # single-node test
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --list       # list machines & exit
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --tls-all    # TLS check all machines
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --npu-check  # NPU occupancy check
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --clean 16   # kill stuck procs on .16
+    python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 16 22 --timeout 60  # 60s silence timeout
 """
 
 import os, sys, json, time, subprocess, threading, base64, re, signal
@@ -97,7 +97,7 @@ MACHINES = [
 ]
 
 DOCKER_CONTAINER = "verl"
-TEST_DIR = "/mnt/models/hccl_test"
+TEST_DIR = "/mnt/models/CODE/hccl_test"
 MASTER_PORT = 29501
 SSH_OPTS = "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5"
 
@@ -285,7 +285,7 @@ def launch_torchrun(machine, node_rank, nnodes, master_addr, color, results, tim
     timeout = max seconds of SILENCE (no output) before killing."""
     prefix = ssh_prefix(machine)
     iface = machine["iface"]
-    cmd = f"docker exec {DOCKER_CONTAINER} bash /mnt/models/hccl_test/run_torchrun.sh {node_rank} {nnodes} {master_addr} 8 {MASTER_PORT} {iface}"
+    cmd = f"docker exec {DOCKER_CONTAINER} bash /mnt/models/CODE/hccl_test/run_torchrun.sh {node_rank} {nnodes} {master_addr} 8 {MASTER_PORT} {iface}"
     full_cmd = f'{prefix} "{cmd}"'
 
     tag = f"{color}[{machine['ip']}|{machine['name']}]{C['reset']}"

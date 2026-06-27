@@ -9,7 +9,7 @@ MASTER_ADDR=$3
 NPROC=${4:-8}
 PORT=${5:-29501}
 IFACE=${6:-enp189s0f0}
-RANK_TABLE=${RANK_TABLE_FILE:-/mnt/models/hccl_test/rank_table.json}
+RANK_TABLE=${RANK_TABLE_FILE:-/mnt/models/CODE/hccl_test/rank_table.json}
 
 echo "=== run_torchrun.sh: node_rank=$NODE_RANK nnodes=$NNODES master=$MASTER_ADDR nproc=$NPROC ==="
 
@@ -27,4 +27,4 @@ export PYTHONUNBUFFERED=1
 echo "=== env ready, launching torchrun ==="
 exec torchrun --nproc_per_node=$NPROC --nnodes=$NNODES --node_rank=$NODE_RANK \
     --master_addr=$MASTER_ADDR --master_port=$PORT \
-    /mnt/models/hccl_test/hccl_test.py
+    /mnt/models/CODE/hccl_test/hccl_test.py

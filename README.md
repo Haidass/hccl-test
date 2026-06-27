@@ -19,7 +19,7 @@ Library）跨节点集合通信是否正常。核心测试是 **allreduce**：�
 ## 二、文件结构
 
 ```
-/mnt/models/hccl_test/          （NFS 共享路径，所有节点可见）
+/mnt/models/CODE/hccl_test/          （NFS 共享路径，所有节点可见）
 ├── run_hccl_test.py            主控脚本（在本机运行，SSH 调度所有节点）
 ├── hccl_test.py                NPU 测试脚本（在 docker 内执行，每步 flush 输出）
 ├── run_torchrun.sh             启动脚本（在 docker 内设置 CANN/HCCL 环境并调用 torchrun）
@@ -65,28 +65,28 @@ Library）跨节点集合通信是否正常。核心测试是 **allreduce**：�
 
 ```bash
 # 交互模式 — 列出全部 8 台机器，输入编号选择
-python3 /mnt/models/hccl_test/run_hccl_test.py
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py
 
 # 双节点跨机测试 — 直接指定机器编号
-python3 /mnt/models/hccl_test/run_hccl_test.py 7 22
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 7 22
 
 # 单节点 8 卡测试
-python3 /mnt/models/hccl_test/run_hccl_test.py 22
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 22
 
 # 检查所有 8 台机器的 NPU 占用情况
-python3 /mnt/models/hccl_test/run_hccl_test.py --npu-check
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --npu-check
 
 # 检查所有 8 台机器的 TLS 状态
-python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --tls-all
 
 # 清理 .16 上的僵尸进程 + 重置 NPU
-python3 /mnt/models/hccl_test/run_hccl_test.py --clean 16
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --clean 16
 
 # 同时清理多台
-python3 /mnt/models/hccl_test/run_hccl_test.py --clean 7 22
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --clean 7 22
 
 # 设置静默超时（默认 120s，无输出超过此值则 kill）
-python3 /mnt/models/hccl_test/run_hccl_test.py 7 22 --timeout 60
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 7 22 --timeout 60
 ```
 
 机器编号说明：用 IP 最后一段数字即可（如 `7` = 110.129.0.7，`22` = 110.129.0.22）。
@@ -102,7 +102,7 @@ python3 /mnt/models/hccl_test/run_hccl_test.py 7 22 --timeout 60
 ### 步骤 1：检查 NPU 占用
 
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py --npu-check
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --npu-check
 ```
 
 这会 SSH 到每台机器执行 `npu-smi info`，报告每张卡是否空闲。如果某台机器有卡
@@ -114,7 +114,7 @@ python3 /mnt/models/hccl_test/run_hccl_test.py --npu-check
 ### 步骤 2：检查 TLS 状态
 
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --tls-all
 ```
 
 这是**最关键的检查项**。TLS 不一致是 HCCL 跨节点失败的第一大根因。
@@ -133,8 +133,8 @@ python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all
 先对每台机器单独做 8 卡 allreduce，确认单机环境正常：
 
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py 5     # .5 单节点
-python3 /mnt/models/hccl_test.py 22    # .22 单节点
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 5     # .5 单节点
+python3 /mnt/models/CODE/hccl_test.py 22    # .22 单节点
 ```
 
 期望输出：`===== SUCCESS ===== allreduce=28.0 expected=28`
@@ -147,7 +147,7 @@ python3 /mnt/models/hccl_test.py 22    # .22 单节点
 选两台机器做 16 卡 allreduce：
 
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py 7 22
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 7 22
 ```
 
 工具会自动：
@@ -168,8 +168,8 @@ python3 /mnt/models/hccl_test/run_hccl_test.py 7 22
 选不同板型族的两台机器，验证跨族通信：
 
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py 7 22    # HMDA6 + HMDC
-python3 /mnt/models/hccl_test/run_hccl_test.py 5 16    # HMDA6 + HMDC
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 7 22    # HMDA6 + HMDC
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py 5 16    # HMDA6 + HMDC
 ```
 
 已验证：HMDA6 + HMDC 跨板型族在 TLS 全部 disabled 后通信正常。
@@ -247,7 +247,7 @@ run_torchrun.sh 在 docker 容器内设置以下环境变量：
 | LD_LIBRARY_PATH | 追加 hccl/lib64 | CANN 的 set_env.sh 不含此路径，不加会导致 `import torch_npu` 报 libhccl.so 找不到 |
 | HCCL_CONNECT_TIMEOUT | 300 | HCCL 建连超时（秒），必须 >= 120 且 <= 7200 |
 | HCCL_EXEC_TIMEOUT | 300 | HCCL 执行超时（秒），必须 >= 120 |
-| RANK_TABLE_FILE | /mnt/models/hccl_test/rank_table.json | rank_table 路径 |
+| RANK_TABLE_FILE | /mnt/models/CODE/hccl_test/rank_table.json | rank_table 路径 |
 | HCCL_SOCKET_IFNAME | enp189s0f0 | 管理网卡名，不设会导致 allreduce 无限 hang |
 | PYTHONUNBUFFERED | 1 | Python 输出不缓冲，确保实时看到日志 |
 
@@ -256,7 +256,7 @@ run_torchrun.sh 在 docker 容器内设置以下环境变量：
 ```bash
 torchrun --nproc_per_node=8 --nnodes=2 --node_rank=0 \
     --master_addr=110.129.0.7 --master_port=29501 \
-    /mnt/models/hccl_test/hccl_test.py
+    /mnt/models/CODE/hccl_test/hccl_test.py
 ```
 
 - --nproc_per_node=8 — 每台机器 8 个进程（对应 8 张卡）
@@ -305,7 +305,7 @@ torchrun 会为每张卡设置 RANK、WORLD_SIZE、LOCAL_RANK 环境变量，hcc
 
 **排查**：
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --tls-all
 ```
 如果输出中有任何 `enabled`，就是问题所在。
 
@@ -332,7 +332,7 @@ done
 
 修复后重新检查确认全部 disabled：
 ```bash
-python3 /mnt/models/hccl_test/run_hccl_test.py --tls-all
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --tls-all
 ```
 
 **重要**：曾经误以为不同板型族（HMDA6 + HMDC）之间不兼容会导致跨节点失败。
@@ -495,10 +495,10 @@ docker exec verl ls /usr/local/Ascend/cann/ascend-toolkit/set_env.sh
 
 ```bash
 # 清理单台机器
-python3 /mnt/models/hccl_test/run_hccl_test.py --clean 16
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --clean 16
 
 # 同时清理多台
-python3 /mnt/models/hccl_test/run_hccl_test.py --clean 7 22
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --clean 7 22
 ```
 
 工具会依次执行：
@@ -537,7 +537,7 @@ reboot
 
 ```bash
 # 清理后确认所有卡空闲
-python3 /mnt/models/hccl_test/run_hccl_test.py --npu-check
+python3 /mnt/models/CODE/hccl_test/run_hccl_test.py --npu-check
 ```
 
 输出 "All 8 NPUs free" 即表示清理成功。
