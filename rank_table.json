@@ -1,50 +1,320 @@
 {
   "status": "completed",
   "version": "1.0",
-  "server_count": "2",
+  "server_count": "8",
   "server_list": [
+    {
+      "server_id": "110.129.0.5",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.50",
+          "rank_id": "0"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.51",
+          "rank_id": "1"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.52",
+          "rank_id": "2"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.53",
+          "rank_id": "3"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.54",
+          "rank_id": "4"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.55",
+          "rank_id": "5"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.56",
+          "rank_id": "6"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.57",
+          "rank_id": "7"
+        }
+      ]
+    },
+    {
+      "server_id": "110.129.0.7",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.60",
+          "rank_id": "8"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.61",
+          "rank_id": "9"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.62",
+          "rank_id": "10"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.63",
+          "rank_id": "11"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.64",
+          "rank_id": "12"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.65",
+          "rank_id": "13"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.66",
+          "rank_id": "14"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.67",
+          "rank_id": "15"
+        }
+      ]
+    },
+    {
+      "server_id": "110.129.0.12",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.70",
+          "rank_id": "16"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.71",
+          "rank_id": "17"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.72",
+          "rank_id": "18"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.73",
+          "rank_id": "19"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.74",
+          "rank_id": "20"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.75",
+          "rank_id": "21"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.76",
+          "rank_id": "22"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.77",
+          "rank_id": "23"
+        }
+      ]
+    },
+    {
+      "server_id": "110.129.0.14",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.80",
+          "rank_id": "24"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.81",
+          "rank_id": "25"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.82",
+          "rank_id": "26"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.83",
+          "rank_id": "27"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.84",
+          "rank_id": "28"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.85",
+          "rank_id": "29"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.86",
+          "rank_id": "30"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.87",
+          "rank_id": "31"
+        }
+      ]
+    },
     {
       "server_id": "110.129.0.16",
       "device": [
         {
           "device_id": "0",
           "device_ip": "192.168.10.116",
-          "rank_id": "0"
+          "rank_id": "32"
         },
         {
           "device_id": "1",
           "device_ip": "192.168.10.117",
-          "rank_id": "1"
+          "rank_id": "33"
         },
         {
           "device_id": "2",
           "device_ip": "192.168.10.118",
-          "rank_id": "2"
+          "rank_id": "34"
         },
         {
           "device_id": "3",
           "device_ip": "192.168.10.119",
-          "rank_id": "3"
+          "rank_id": "35"
         },
         {
           "device_id": "4",
           "device_ip": "192.168.10.120",
-          "rank_id": "4"
+          "rank_id": "36"
         },
         {
           "device_id": "5",
           "device_ip": "192.168.10.121",
-          "rank_id": "5"
+          "rank_id": "37"
         },
         {
           "device_id": "6",
           "device_ip": "192.168.10.122",
-          "rank_id": "6"
+          "rank_id": "38"
         },
         {
           "device_id": "7",
           "device_ip": "192.168.10.123",
-          "rank_id": "7"
+          "rank_id": "39"
+        }
+      ]
+    },
+    {
+      "server_id": "110.129.0.18",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.124",
+          "rank_id": "40"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.125",
+          "rank_id": "41"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.126",
+          "rank_id": "42"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.127",
+          "rank_id": "43"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.128",
+          "rank_id": "44"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.129",
+          "rank_id": "45"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.130",
+          "rank_id": "46"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.131",
+          "rank_id": "47"
+        }
+      ]
+    },
+    {
+      "server_id": "110.129.0.20",
+      "device": [
+        {
+          "device_id": "0",
+          "device_ip": "192.168.10.100",
+          "rank_id": "48"
+        },
+        {
+          "device_id": "1",
+          "device_ip": "192.168.10.101",
+          "rank_id": "49"
+        },
+        {
+          "device_id": "2",
+          "device_ip": "192.168.10.102",
+          "rank_id": "50"
+        },
+        {
+          "device_id": "3",
+          "device_ip": "192.168.10.103",
+          "rank_id": "51"
+        },
+        {
+          "device_id": "4",
+          "device_ip": "192.168.10.104",
+          "rank_id": "52"
+        },
+        {
+          "device_id": "5",
+          "device_ip": "192.168.10.105",
+          "rank_id": "53"
+        },
+        {
+          "device_id": "6",
+          "device_ip": "192.168.10.106",
+          "rank_id": "54"
+        },
+        {
+          "device_id": "7",
+          "device_ip": "192.168.10.107",
+          "rank_id": "55"
         }
       ]
     },
@@ -54,42 +324,42 @@
         {
           "device_id": "0",
           "device_ip": "192.168.10.108",
-          "rank_id": "8"
+          "rank_id": "56"
         },
         {
           "device_id": "1",
           "device_ip": "192.168.10.109",
-          "rank_id": "9"
+          "rank_id": "57"
         },
         {
           "device_id": "2",
           "device_ip": "192.168.10.110",
-          "rank_id": "10"
+          "rank_id": "58"
         },
         {
           "device_id": "3",
           "device_ip": "192.168.10.111",
-          "rank_id": "11"
+          "rank_id": "59"
         },
         {
           "device_id": "4",
           "device_ip": "192.168.10.112",
-          "rank_id": "12"
+          "rank_id": "60"
         },
         {
           "device_id": "5",
           "device_ip": "192.168.10.113",
-          "rank_id": "13"
+          "rank_id": "61"
         },
         {
           "device_id": "6",
           "device_ip": "192.168.10.114",
-          "rank_id": "14"
+          "rank_id": "62"
         },
         {
           "device_id": "7",
           "device_ip": "192.168.10.115",
-          "rank_id": "15"
+          "rank_id": "63"
         }
       ]
     }
